@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Pestañas Moderno</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Botón de Regreso -->
+    <div class="back-to-home">
+        <a href="../index.html" class="back-btn">
+            <span class="back-icon">🏠</span>
+            <span class="back-text">Volver al Inicio</span>
+        </a>
+    </div>
+    <div class="container">
+        <div class="tabs-container">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-content">
+                    <h1>
+                        <span class="header-icon">📑</span>
+                        Sistema de Pestañas Dinámico
+                    </h1>
+                    <p class="subtitle">Navegación fluida y moderna con JavaScript</p>
+                </div>
+                
+                <div class="header-actions">
+                    <button class="icon-btn" id="themeToggle" title="Cambiar tema">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button class="icon-btn" id="fullscreenBtn" title="Pantalla completa">
+                        <span>⛶</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <div class="tab-buttons" role="tablist">
+                    <button class="tab-btn active" data-tab="tab1" role="tab" aria-selected="true">
+                        <span class="tab-icon">🏠</span>
+                        <span class="tab-label">Inicio</span>
+                        <span class="tab-indicator"></span>
+                    </button>
+                    <button class="tab-btn" data-tab="tab2" role="tab" aria-selected="false">
+                        <span class="tab-icon">💼</span>
+                        <span class="tab-label">Servicios</span>
+                        <span class="tab-indicator"></span>
+                    </button>
+                    <button class="tab-btn" data-tab="tab3" role="tab" aria-selected="false">
+                        <span class="tab-icon">📊</span>
+                        <span class="tab-label">Estadísticas</span>
+                        <span class="tab-indicator"></span>
+                    </button>
+                    <button class="tab-btn" data-tab="tab4" role="tab" aria-selected="false">
+                        <span class="tab-icon">📧</span>
+                        <span class="tab-label">Contacto</span>
+                        <span class="tab-indicator"></span>
+                    </button>
+                    <button class="tab-btn" data-tab="tab5" role="tab" aria-selected="false">
+                        <span class="tab-icon">⚙️</span>
+                        <span class="tab-label">Configuración</span>
+                        <span class="tab-indicator"></span>
+                    </button>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="tab-progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-contents">
+                <!-- Tab 1: Inicio -->
+                <div class="tab-content active" id="tab1" role="tabpanel">
+                    <div class="content-header">
+                        <h2>✨ Bienvenido al Sistema de Tabs</h2>
+                        <p class="content-description">
+                            Explora nuestras características modernas y funcionales
+                        </p>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon-wrapper">
+                                <span class="feature-icon">⚡</span>
+                            </div>
+                            <h3>Ultra Rápido</h3>
+                            <p>Cambio instantáneo entre pestañas sin recargar la página</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon-wrapper">
+                                <span class="feature-icon">🎨</span>
+                            </div>
+                            <h3>Diseño Moderno</h3>
+                            <p>Interfaz limpia y profesional con animaciones suaves</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon-wrapper">
+                                <span class="feature-icon">♿</span>
+                            </div>
+                            <h3>Accesible</h3>
+                            <p>Navegación completa con teclado y ARIA</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon-wrapper">
+                                <span class="feature-icon">📱</span>
+                            </div>
+                            <h3>Responsive</h3>
+                            <p>Perfectamente adaptado a todos los dispositivos</p>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-icon">💡</div>
+                        <div class="info-content">
+                            <strong>Consejo profesional:</strong> Usa las flechas del teclado ← → para navegar, 
+                            o presiona los números 1-5 para saltar directamente a una pestaña.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Servicios -->
+                <div class="tab-content" id="tab2" role="tabpanel">
+                    <div class="content-header">
+                        <h2>💼 Nuestros Servicios</h2>
+                        <p class="content-description">
+                            Soluciones profesionales para tu negocio
+                        </p>
+                    </div>
+
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <div class="service-icon">🌐</div>
+                            <h3>Desarrollo Web</h3>
+                            <p>Sitios web modernos y funcionales adaptados a tus necesidades</p>
+                            <ul class="service-features">
+                                <li>✓ Diseño responsivo</li>
+                                <li>✓ SEO optimizado</li>
+                                <li>✓ Velocidad garantizada</li>
+                            </ul>
+                            <button class="service-btn">Más información</button>
+                        </div>
+
+                        <div class="service-card">
+                            <div class="service-icon">📱</div>
+                            <h3>Apps Móviles</h3>
+                            <p>Aplicaciones nativas e híbridas para iOS y Android</p>
+                            <ul class="service-features">
+                                <li>✓ UI/UX profesional</li>
+                                <li>✓ Alto rendimiento</li>
+                                <li>✓ Mantenimiento incluido</li>
+                            </ul>
+                            <button class="service-btn">Más información</button>
+                        </div>
+
+                        <div class="service-card">
+                            <div class="service-icon">🎯</div>
+                            <h3>Marketing Digital</h3>
+                            <p>Estrategias efectivas para hacer crecer tu presencia online</p>
+                            <ul class="service-features">
+                                <li>✓ Redes sociales</li>
+                                <li>✓ Email marketing</li>
+                                <li>✓ Analytics completo</li>
+                            </ul>
+                            <button class="service-btn">Más información</button>
+                        </div>
+
+                        <div class="service-card">
+                            <div class="service-icon">🔧</div>
+                            <h3>Consultoría Técnica</h3>
+                            <p>Asesoría especializada para optimizar tus proyectos</p>
+                            <ul class="service-features">
+                                <li>✓ Auditoría de código</li>
+                                <li>✓ Arquitectura de software</li>
+                                <li>✓ Mejores prácticas</li>
+                            </ul>
+                            <button class="service-btn">Más información</button>
+                        </div>
+                    </div>
+
+                    <div class="cta-section">
+                        <h3>¿Listo para comenzar?</h3>
+                        <p>Solicita una cotización gratuita sin compromiso</p>
+                        <button class="cta-button">Solicitar Cotización</button>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Estadísticas -->
+                <div class="tab-content" id="tab3" role="tabpanel">
+                    <div class="content-header">
+                        <h2>📊 Estadísticas y Métricas</h2>
+                        <p class="content-description">
+                            Datos en tiempo real de nuestro desempeño
+                        </p>
+                    </div>
+
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-value" data-target="1234">0</div>
+                            <div class="stat-label">Usuarios Activos</div>
+                            <div class="stat-trend positive">+12% este mes</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-value" data-target="98">0</div>
+                            <div class="stat-label">Satisfacción (%)</div>
+                            <div class="stat-trend positive">+5% este mes</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">🚀</div>
+                            <div class="stat-value" data-target="150">0</div>
+                            <div class="stat-label">Proyectos Completados</div>
+                            <div class="stat-trend positive">+8 este mes</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-value">24/7</div>
+                            <div class="stat-label">Disponibilidad</div>
+                            <div class="stat-trend neutral">100% uptime</div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3>Actividad de la Semana</h3>
+                        <div class="chart">
+                            <div class="chart-bar" style="height: 60%;">
+                                <span class="bar-label">L</span>
+                                <span class="bar-value">120</span>
+                            </div>
+                            <div class="chart-bar" style="height: 75%;">
+                                <span class="bar-label">M</span>
+                                <span class="bar-value">150</span>
+                            </div>
+                            <div class="chart-bar" style="height: 85%;">
+                                <span class="bar-label">X</span>
+                                <span class="bar-value">170</span>
+                            </div>
+                            <div class="chart-bar" style="height: 70%;">
+                                <span class="bar-label">J</span>
+                                <span class="bar-value">140</span>
+                            </div>
+                            <div class="chart-bar" style="height: 90%;">
+                                <span class="bar-label">V</span>
+                                <span class="bar-value">180</span>
+                            </div>
+                            <div class="chart-bar" style="height: 50%;">
+                                <span class="bar-label">S</span>
+                                <span class="bar-value">100</span>
+                            </div>
+                            <div class="chart-bar" style="height: 45%;">
+                                <span class="bar-label">D</span>
+                                <span class="bar-value">90</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 4: Contacto -->
+                <div class="tab-content" id="tab4" role="tabpanel">
+                    <div class="content-header">
+                        <h2>📧 Contáctanos</h2>
+                        <p class="content-description">
+                            Estamos aquí para ayudarte. Envíanos un mensaje
+                        </p>
+                    </div>
+
+                    <div class="contact-container">
+                        <div class="contact-info">
+                            <h3>Información de Contacto</h3>
+                            <div class="contact-item">
+                                <span class="contact-icon">📍</span>
+                                <div>
+                                    <strong>Dirección</strong>
+                                    <p>Calle Principal 123, Ciudad</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📞</span>
+                                <div>
+                                    <strong>Teléfono</strong>
+                                    <p>+1 234 567 8900</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">✉️</span>
+                                <div>
+                                    <strong>Email</strong>
+                                    <p>contacto@empresa.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">🕐</span>
+                                <div>
+                                    <strong>Horario</strong>
+                                    <p>Lun - Vie: 9:00 - 18:00</p>
+                                </div>
+                            </div>
+
+                            <div class="social-links">
+                                <a href="#" class="social-link" title="Facebook">📘</a>
+                                <a href="#" class="social-link" title="Twitter">🐦</a>
+                                <a href="#" class="social-link" title="LinkedIn">💼</a>
+                                <a href="#" class="social-link" title="Instagram">📷</a>
+                            </div>
+                        </div>
+
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">Nombre completo</label>
+                                    <input type="text" id="name" placeholder="Tu nombre" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" placeholder="tu@email.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Asunto</label>
+                                <input type="text" id="subject" placeholder="¿En qué podemos ayudarte?" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Mensaje</label>
+                                <textarea id="message" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">
+                                <span>Enviar Mensaje</span>
+                                <span class="btn-icon">📤</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Tab 5: Configuración -->
+                <div class="tab-content" id="tab5" role="tabpanel">
+                    <div class="content-header">
+                        <h2>⚙️ Configuración</h2>
+                        <p class="content-description">
+                            Personaliza tu experiencia
+                        </p>
+                    </div>
+
+                    <div class="settings-container">
+                        <div class="setting-group">
+                            <h3>Apariencia</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <strong>Modo oscuro</strong>
+                                    <p>Activa el tema oscuro para reducir la fatiga visual</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="darkModeToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <strong>Animaciones</strong>
+                                    <p>Muestra transiciones suaves entre pestañas</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="animationsToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <h3>Notificaciones</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <strong>Notificaciones de escritorio</strong>
+                                    <p>Recibe alertas importantes en tu sistema</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="desktopNotifications">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <strong>Sonidos</strong>
+                                    <p>Reproduce sonidos de notificación</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="soundToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <h3>Privacidad</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <strong>Guardar historial</strong>
+                                    <p>Recordar la última pestaña visitada</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="historyToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-actions">
+                            <button class="btn-reset" id="resetBtn">Restaurar valores por defecto</button>
+                            <button class="btn-save" id="saveBtn">Guardar cambios</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Keyboard Shortcuts Info -->
+            <div class="keyboard-shortcuts">
+                <button class="shortcuts-toggle" id="shortcutsToggle">
+                    ⌨️ Atajos de teclado
+                </button>
+                <div class="shortcuts-panel" id="shortcutsPanel">
+                    <h4>Atajos disponibles:</h4>
+                    <div class="shortcut-item">
+                        <kbd>←</kbd> <kbd>→</kbd>
+                        <span>Navegar entre pestañas</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>1</kbd> - <kbd>5</kbd>
+                        <span>Ir directamente a una pestaña</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>K</kbd>
+                        <span>Abrir búsqueda rápida</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

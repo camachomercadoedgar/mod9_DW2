@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo Pro - Organiza tu Día</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Botón de Regreso -->
+    <div class="back-to-home">
+        <a href="../index.html" class="back-btn">
+            <span class="back-icon">🏠</span>
+            <span class="back-text">Volver al Inicio</span>
+        </a>
+    </div>
+
+    <!-- Partículas de fondo -->
+    <div class="particles-bg">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-icon">✅</div>
+                <div>
+                    <h1>Mi Lista de Tareas</h1>
+                    <p class="header-subtitle">Organiza tu día de manera efectiva</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge">
+                    <span class="stat-icon">📅</span>
+                    <span id="currentDate">Hoy</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-icon">⏰</span>
+                    <span id="currentTime">00:00</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="todo-app">
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <span class="input-icon">✏️</span>
+                    <input 
+                        type="text" 
+                        id="todoInput" 
+                        placeholder="¿Qué necesitas hacer hoy?"
+                        autocomplete="off"
+                    />
+                    <button id="voiceBtn" class="voice-btn" title="Comando de voz">
+                        🎤
+                    </button>
+                </div>
+                <button id="addBtn" class="btn-add">
+                    <span class="btn-icon">➕</span>
+                    <span class="btn-text">Agregar</span>
+                </button>
+            </div>
+
+            <!-- Stats Dashboard -->
+            <div class="stats-dashboard">
+                <div class="stat-card stat-all">
+                    <div class="stat-icon-circle">📊</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total</span>
+                        <span class="stat-value" id="allCount">0</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-active">
+                    <div class="stat-icon-circle">⏳</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Activas</span>
+                        <span class="stat-value" id="activeCount">0</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-completed">
+                    <div class="stat-icon-circle">✅</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Completadas</span>
+                        <span class="stat-value" id="completedCount">0</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-progress">
+                    <div class="stat-icon-circle">📈</div>
+                    <div class="stat-info">
+                        <span class="stat-label">Progreso</span>
+                        <span class="stat-value" id="progressPercent">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+                <span class="progress-text" id="progressText">0 de 0 completadas</span>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">
+                    <span class="filter-icon">🌐</span>
+                    <span>Todas</span>
+                </button>
+                <button class="filter-btn" data-filter="active">
+                    <span class="filter-icon">⏳</span>
+                    <span>Activas</span>
+                </button>
+                <button class="filter-btn" data-filter="completed">
+                    <span class="filter-icon">✅</span>
+                    <span>Completadas</span>
+                </button>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-section">
+                <div class="search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Buscar tareas..."
+                        autocomplete="off"
+                    />
+                    <button id="clearSearch" class="clear-search">✕</button>
+                </div>
+            </div>
+
+            <!-- Todo List -->
+            <ul id="todoList" class="todo-list">
+                <!-- Las tareas se renderizarán aquí -->
+            </ul>
+
+            <!-- Actions -->
+            <div class="actions">
+                <button id="clearCompleted" class="btn-action btn-danger">
+                    <span class="btn-icon">🗑️</span>
+                    <span>Limpiar Completadas</span>
+                </button>
+                <button id="clearAll" class="btn-action btn-warning">
+                    <span class="btn-icon">🚨</span>
+                    <span>Limpiar Todo</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-icon" id="modalIcon">⚠️</div>
+            <h3 class="modal-title" id="modalTitle">¿Estás seguro?</h3>
+            <p class="modal-message" id="modalMessage">Esta acción no se puede deshacer.</p>
+            <div class="modal-actions">
+                <button class="btn-modal btn-cancel" id="cancelBtn">Cancelar</button>
+                <button class="btn-modal btn-confirm" id="confirmBtn">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación Toast -->
+    <div class="notification" id="notification">
+        <span class="notification-icon" id="notifIcon">✅</span>
+        <span class="notification-text" id="notifText">Acción completada</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

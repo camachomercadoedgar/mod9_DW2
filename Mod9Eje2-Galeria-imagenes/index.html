@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería Pro - Interactiva</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Botón de Regreso -->
+    <div class="back-to-home">
+        <a href="../index.html" class="back-btn">
+            <span class="back-icon">🏠</span>
+            <span class="back-text">Volver al Inicio</span>
+        </a>
+    </div>
+
+    <!-- Partículas de fondo -->
+    <div class="particles-bg">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-icon">📸</div>
+                <div class="header-text">
+                    <h1>Mi Galería Interactiva</h1>
+                    <p class="header-subtitle">Explora, filtra y descubre imágenes asombrosas</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge">
+                    <span class="stat-icon">🖼️</span>
+                    <span id="totalImages">8</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Controles -->
+        <div class="controls-card">
+            <!-- Búsqueda -->
+            <div class="search-section">
+                <div class="search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Buscar por título o descripción..."
+                        autocomplete="off"
+                    >
+                    <button id="clearSearch" class="clear-btn">✕</button>
+                </div>
+            </div>
+
+            <!-- Filtros de Categoría -->
+            <div class="filters-section">
+                <div class="section-title">
+                    <span class="title-icon">🏷️</span>
+                    <span>Categorías</span>
+                </div>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">
+                        <span class="filter-icon">🌐</span>
+                        <span>Todas</span>
+                        <span class="filter-count" id="count-all">8</span>
+                    </button>
+                    <button class="filter-btn" data-filter="naturaleza">
+                        <span class="filter-icon">🌿</span>
+                        <span>Naturaleza</span>
+                        <span class="filter-count" id="count-naturaleza">2</span>
+                    </button>
+                    <button class="filter-btn" data-filter="ciudad">
+                        <span class="filter-icon">🏙️</span>
+                        <span>Ciudad</span>
+                        <span class="filter-count" id="count-ciudad">2</span>
+                    </button>
+                    <button class="filter-btn" data-filter="tecnologia">
+                        <span class="filter-icon">💻</span>
+                        <span>Tecnología</span>
+                        <span class="filter-count" id="count-tecnologia">2</span>
+                    </button>
+                    <button class="filter-btn" data-filter="personas">
+                        <span class="filter-icon">👥</span>
+                        <span>Personas</span>
+                        <span class="filter-count" id="count-personas">2</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ordenar y Vista -->
+            <div class="actions-section">
+                <div class="sort-section">
+                    <span class="section-label">Ordenar:</span>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="default">Por defecto</option>
+                        <option value="title-asc">Título (A-Z)</option>
+                        <option value="title-desc">Título (Z-A)</option>
+                        <option value="category">Categoría</option>
+                    </select>
+                </div>
+
+                <div class="view-toggle">
+                    <span class="section-label">Vista:</span>
+                    <button class="view-btn active" data-view="grid" title="Vista Grid">
+                        <span class="view-icon">⊞</span>
+                    </button>
+                    <button class="view-btn" data-view="list" title="Vista Lista">
+                        <span class="view-icon">☰</span>
+                    </button>
+                    <button class="view-btn" data-view="masonry" title="Vista Masonry">
+                        <span class="view-icon">▦</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contador de Resultados -->
+        <div class="results-bar">
+            <span class="results-text">
+                Mostrando <strong id="imageCount">8</strong> de <strong id="totalCount">8</strong> imágenes
+            </span>
+            <button id="resetFilters" class="reset-btn">
+                <span>🔄</span>
+                Resetear Filtros
+            </button>
+        </div>
+
+        <!-- Galería -->
+        <div class="gallery" id="gallery">
+            <!-- Las imágenes se renderizarán aquí -->
+        </div>
+
+        <!-- Mensaje de no resultados -->
+        <div class="no-results" id="noResults">
+            <div class="no-results-icon">🔍</div>
+            <h3>No se encontraron imágenes</h3>
+            <p>Intenta con otros términos de búsqueda o filtros</p>
+            <button class="btn-reset" onclick="resetFilters()">Mostrar todas</button>
+        </div>
+
+        <!-- Lightbox -->
+        <div class="lightbox" id="lightbox">
+            <button class="lightbox-close" id="lightboxClose">✕</button>
+            <button class="lightbox-prev" id="lightboxPrev">‹</button>
+            <button class="lightbox-next" id="lightboxNext">›</button>
+            
+            <div class="lightbox-content">
+                <img src="" alt="" id="lightboxImg">
+                <div class="lightbox-info">
+                    <div class="lightbox-header">
+                        <h3 id="lightboxTitle"></h3>
+                        <span class="lightbox-category" id="lightboxCategory"></span>
+                    </div>
+                    <p class="lightbox-description" id="lightboxDescription"></p>
+                    <div class="lightbox-counter">
+                        <span id="lightboxCounter">1 / 8</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lightbox-thumbnails" id="lightboxThumbnails">
+                <!-- Miniaturas se generarán aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación -->
+    <div class="notification" id="notification">
+        <span class="notification-icon" id="notifIcon">✅</span>
+        <span class="notification-text" id="notifText">Acción completada</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

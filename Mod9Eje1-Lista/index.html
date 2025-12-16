@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulador de Lista Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Botón de Regreso -->
+    <div class="back-to-home">
+        <a href="../index.html" class="back-btn">
+            <span class="back-icon">🏠</span>
+            <span class="back-text">Volver al Inicio</span>
+        </a>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <div class="container">
+        <div class="card">
+            <!-- Header -->
+            <div class="card-header">
+                <div class="header-icon">📋</div>
+                <div class="header-content">
+                    <h1>Manipulador de Lista</h1>
+                    <p class="subtitle">Añade, edita y elimina items dinámicamente</p>
+                </div>
+            </div>
+            
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <span class="input-icon">✏️</span>
+                    <input 
+                        type="text" 
+                        id="itemInput" 
+                        placeholder="Escribe un nuevo item..."
+                        autocomplete="off"
+                    >
+                </div>
+                <button id="addBtn" class="btn btn-add">
+                    <span class="btn-icon">➕</span>
+                    <span class="btn-text">Añadir</span>
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <span class="stat-icon">📊</span>
+                    <div class="stat-content">
+                        <span class="stat-label">Total de Items</span>
+                        <span class="stat-value" id="itemCount">0</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">✅</span>
+                    <div class="stat-content">
+                        <span class="stat-label">Completados</span>
+                        <span class="stat-value" id="completedCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="filter-section">
+                <button class="filter-btn active" data-filter="all">
+                    <span>🌐</span> Todos
+                </button>
+                <button class="filter-btn" data-filter="active">
+                    <span>⏳</span> Activos
+                </button>
+                <button class="filter-btn" data-filter="completed">
+                    <span>✅</span> Completados
+                </button>
+            </div>
+
+            <!-- Lista de Items -->
+            <ul id="itemList" class="item-list">
+                <!-- Los items se añadirán aquí dinámicamente -->
+            </ul>
+
+            <!-- Actions -->
+            <div class="actions">
+                <button id="clearCompletedBtn" class="btn btn-secondary">
+                    <span class="btn-icon">🗑️</span>
+                    <span class="btn-text">Limpiar Completados</span>
+                </button>
+                <button id="clearAllBtn" class="btn btn-danger">
+                    <span class="btn-icon">🚨</span>
+                    <span class="btn-text">Limpiar Todo</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-icon">⚠️</div>
+            <h3 class="modal-title">¿Estás seguro?</h3>
+            <p class="modal-message" id="modalMessage">Esta acción no se puede deshacer.</p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancelBtn">Cancelar</button>
+                <button class="btn btn-danger" id="confirmBtn">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación -->
+    <div class="notification" id="notification">
+        <span class="notification-icon">✅</span>
+        <span class="notification-text" id="notificationText">Acción completada</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

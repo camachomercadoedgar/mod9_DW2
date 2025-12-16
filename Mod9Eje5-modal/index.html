@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Modales Profesional</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Botón de Regreso -->
+    <div class="back-to-home">
+        <a href="../index.html" class="back-btn">
+            <span class="back-icon">🏠</span>
+            <span class="back-text">Volver al Inicio</span>
+        </a>
+    </div>
+    <div class="page-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>
+                    <span class="header-icon">🪟</span>
+                    Sistema de Modales Dinámico
+                </h1>
+                <p class="subtitle">Ventanas emergentes modernas y funcionales con JavaScript</p>
+            </div>
+            
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="modalOpenCount">0</span>
+                    <span class="stat-label">Modales abiertos</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="content">
+            <section class="intro-section">
+                <div class="intro-card">
+                    <div class="intro-icon">💡</div>
+                    <div class="intro-text">
+                        <h2>¿Qué es un Modal?</h2>
+                        <p>Un modal es una ventana emergente que aparece sobre el contenido principal y requiere la interacción del usuario antes de continuar. Son ideales para:</p>
+                        <ul class="intro-list">
+                            <li>✓ Formularios de contacto o registro</li>
+                            <li>✓ Confirmaciones de acciones importantes</li>
+                            <li>✓ Mostrar información detallada</li>
+                            <li>✓ Galerías de imágenes o videos</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Demo Buttons Grid -->
+            <section class="demo-section">
+                <h3 class="section-title">
+                    <span class="title-icon">🎯</span>
+                    Ejemplos de Modales
+                </h3>
+                
+                <div class="buttons-grid">
+                    <button class="demo-btn primary" data-modal="modal1">
+                        <span class="btn-icon">📝</span>
+                        <div class="btn-content">
+                            <strong>Formulario</strong>
+                            <small>Contacto y registro</small>
+                        </div>
+                    </button>
+                    
+                    <button class="demo-btn success" data-modal="modal2">
+                        <span class="btn-icon">✅</span>
+                        <div class="btn-content">
+                            <strong>Confirmación</strong>
+                            <small>Acciones importantes</small>
+                        </div>
+                    </button>
+                    
+                    <button class="demo-btn info" data-modal="modal3">
+                        <span class="btn-icon">ℹ️</span>
+                        <div class="btn-content">
+                            <strong>Información</strong>
+                            <small>Detalles y ayuda</small>
+                        </div>
+                    </button>
+                    
+                    <button class="demo-btn warning" data-modal="modal4">
+                        <span class="btn-icon">🖼️</span>
+                        <div class="btn-content">
+                            <strong>Galería</strong>
+                            <small>Imágenes y media</small>
+                        </div>
+                    </button>
+                    
+                    <button class="demo-btn danger" data-modal="modal5">
+                        <span class="btn-icon">⚠️</span>
+                        <div class="btn-content">
+                            <strong>Advertencia</strong>
+                            <small>Alertas críticas</small>
+                        </div>
+                    </button>
+                    
+                    <button class="demo-btn special" data-modal="modal6">
+                        <span class="btn-icon">🎨</span>
+                        <div class="btn-content">
+                            <strong>Personalizado</strong>
+                            <small>Diseño único</small>
+                        </div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Features Grid -->
+            <section class="features-section">
+                <h3 class="section-title">
+                    <span class="title-icon">⭐</span>
+                    Características Principales
+                </h3>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h4>Fácil de Usar</h4>
+                        <p>Interfaz intuitiva y accesible para todos los usuarios</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h4>Ultra Rápido</h4>
+                        <p>Carga instantánea sin recargar la página</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🔒</div>
+                        <h4>Seguro</h4>
+                        <p>Previene scroll del fondo y gestiona el foco</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">♿</div>
+                        <h4>Accesible</h4>
+                        <p>Compatible con lectores de pantalla y teclado</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h4>Responsive</h4>
+                        <p>Perfecto en móviles, tablets y desktop</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h4>Personalizable</h4>
+                        <p>Múltiples tamaños y estilos disponibles</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Keyboard Shortcuts Info -->
+            <div class="shortcuts-info">
+                <button class="shortcuts-btn" id="shortcutsBtn">
+                    ⌨️ Ver atajos de teclado
+                </button>
+                <div class="shortcuts-panel" id="shortcutsPanel">
+                    <h4>Controles disponibles:</h4>
+                    <div class="shortcut-list">
+                        <div class="shortcut-item">
+                            <kbd>ESC</kbd>
+                            <span>Cerrar modal actual</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Tab</kbd>
+                            <span>Navegar entre elementos</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <span class="click-icon">🖱️</span>
+                            <span>Click fuera del modal para cerrar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal 1: Formulario de Contacto -->
+    <div class="modal" id="modal1" aria-hidden="true">
+        <div class="modal-overlay" aria-hidden="true"></div>
+        <div class="modal-wrapper">
+            <div class="modal-content" role="dialog" aria-labelledby="modal1-title">
+                <button class="modal-close" aria-label="Cerrar modal">
+                    <span>×</span>
+                </button>
+                
+                <div class="modal-header">
+                    <div class="modal-icon primary">📝</div>
+                    <h2 id="modal1-title">Formulario de Contacto</h2>
+                    <p>Completa el formulario y nos pondremos en contacto contigo</p>
+                </div>
+                
+                <form class="modal-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">Nombre *</label>
+                            <input type="text" id="firstName" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Apellido *</label>
+                            <input type="text" id="lastName" placeholder="Tu apellido" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" placeholder="tu@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Teléfono</label>
+                        <input type="tel" id="phone" placeholder="+1 234 567 8900">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Asunto *</label>
+                        <select id="subject" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="info">Información general</option>
+                            <option value="support">Soporte técnico</option>
+                            <option value="sales">Ventas</option>
+                            <option value="other">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Mensaje *</label>
+                        <textarea id="message" rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary cancel-btn">Cancelar</button>
+                        <button type="submit" class="btn-primary">
+                            <span>Enviar Mensaje</span>
+                            <span class="btn-icon">📤</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Confirmación -->
+    <div class="modal" id="modal2" aria-hidden="true">
+        <div class="modal-overlay" aria-hidden="true"></div>
+        <div class="modal-wrapper">
+            <div class="modal-content modal-small" role="dialog" aria-labelledby="modal2-title">
+                <button class="modal-close" aria-label="Cerrar modal">
+                    <span>×</span>
+                </button>
+                
+                <div class="modal-header centered">
+                    <div class="modal-icon success pulse">✓</div>
+                    <h2 id="modal2-title">¿Confirmar Acción?</h2>
+                    <p>Esta acción es importante y no se puede deshacer. ¿Estás seguro de continuar?</p>
+                </div>
+                
+                <div class="modal-details">
+                    <div class="detail-item">
+                        <span class="detail-icon">📅</span>
+                        <div>
+                            <strong>Fecha</strong>
+                            <p id="currentDate"></p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">⏰</span>
+                        <div>
+                            <strong>Hora</strong>
+                            <p id="currentTime"></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn-secondary cancel-btn">Cancelar</button>
+                    <button class="btn-success" id="confirmBtn">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Información -->
+    <div class="modal" id="modal3" aria-hidden="true">
+        <div class="modal-overlay" aria-hidden="true"></div>
+        <div class="modal-wrapper">
+            <div class="modal-content" role="dialog" aria-labelledby="modal3-title">
+                <button class="modal-close" aria-label="Cerrar modal">
+                    <span>×</span>
+                </button>
+                
+                <div class="modal-header">
+                    <div class="modal-icon info">ℹ️</div>
+                    <h2 id="modal3-title">Información del Sistema</h2>
+                    <p>Todo lo que necesitas saber sobre nuestros modales</p>
+                </div>
+                
+                <div class="info-content">
+                    <div class="info-section">
+                        <h3>📋 Casos de uso</h3>
+                        <ul class="info-list">
+                            <li>Solicitar información al usuario</li>
+                            <li>Mostrar mensajes importantes o alertas</li>
+                            <li>Confirmaciones de acciones críticas</li>
+                            <li>Galerías de imágenes o videos</li>
+                            <li>Formularios de login o registro</li>
+                            <li>Vistas detalladas de productos</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-section">
+                        <h3>✨ Características técnicas</h3>
+                        <div class="features-list">
+                            <span class="feature-badge">✅ Cerrar con ESC</span>
+                            <span class="feature-badge">✅ Click fuera para cerrar</span>
+                            <span class="feature-badge">✅ Previene scroll</span>
+                            <span class="feature-badge">✅ Animaciones suaves</span>
+                            <span class="feature-badge">✅ Trap de foco</span>
+                            <span class="feature-badge">✅ ARIA labels</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-section">
+                        <h3>🎯 Mejores prácticas</h3>
+                        <div class="tips-grid">
+                            <div class="tip-card">
+                                <span class="tip-icon">💡</span>
+                                <p>Usa modales solo para contenido crítico</p>
+                            </div>
+                            <div class="tip-card">
+                                <span class="tip-icon">⚡</span>
+                                <p>Mantén el contenido breve y directo</p>
+                            </div>
+                            <div class="tip-card">
+                                <span class="tip-icon">🎨</span>
+                                <p>Asegura buen contraste de colores</p>
+                            </div>
+                            <div class="tip-card">
+                                <span class="tip-icon">📱</span>
+                                <p>Prueba en diferentes dispositivos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button class="btn-primary full-width">Entendido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Galería de Imágenes -->
+    <div class="modal" id="modal4" aria-hidden="true">
+        <div class="modal-overlay" aria-hidden="true"></div>
+        <div class="modal-wrapper">
+            <div class="modal-content modal-large" role="dialog" aria-labelledby="modal4-title">
+                <button class="modal-close" aria-label="Cerrar modal">
+                    <span>×</span>
+                </button>
+                
+                <div class="modal-header">
+                    <div class="modal-icon warning">🖼️</div>
+                    <h2 id="modal4-title">Galería de Imágenes</h2>
+                    <p>Explora nuestra colección de imágenes impresionantes</p>
+                </div>
+                
+                <div class="gallery-grid">
+                    <div class="gallery-item" data-image="1">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500" alt="Montaña">
+                        <div class="gallery-overlay">
+                            <span class="gallery-icon">🔍</span>
+                            <p>Montaña</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-image="2">
+                        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500" alt="Bosque">
+                        <div class="gallery-overlay">
+                            <span class="gallery-icon">🔍</span>
+                            <p>Bosque</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-image="3">
+                        <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=500" alt="Playa">
+                        <div class="gallery-overlay">
+                            <span class="gallery-icon">🔍</span>
+                            <p>Playa</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-image="4">
+                        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=500" alt="Ciudad">
+                        <div class="gallery-overlay">
+                            <span class="gallery-icon">🔍</span>
+                            <p>Ciudad</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-image="5">
+                        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500" alt="Naturaleza">
+                        <div class="gallery-overlay">
+                            <span class="gallery-icon">🔍</span>
+                            <p>Naturaleza</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-image="6">
+                        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500" alt="Paisaje">
+                        <div class="gallery-overlay">
+                            <span class="gallery-icon">🔍</span>
+                            <p>Paisaje</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Advertencia -->
+    <div class="modal" id="modal5" aria-hidden="true">
+        <div class="modal-overlay" aria-hidden="true"></div>
+        <div class="modal-wrapper">
+            <div class="modal-content modal-small" role="dialog" aria-labelledby="modal5-title">
+                <button class="modal-close" aria-label="Cerrar modal">
+                    <span>×</span>
+                </button>
+                
+                <div class="modal-header centered">
+                    <div class="modal-icon danger shake">⚠️</div>
+                    <h2 id="modal5-title">¡Advertencia Importante!</h2>
+                    <p class="warning-text">Esta acción eliminará permanentemente todos los datos. Esta operación NO se puede deshacer.</p>
+                </div>
+                
+                <div class="warning-box">
+                    <h4>⚡ Consecuencias:</h4>
+                    <ul class="warning-list">
+                        <li>❌ Se perderán todos los archivos</li>
+                        <li>❌ No se puede recuperar la información</li>
+                        <li>❌ Los cambios son permanentes</li>
+                    </ul>
+                </div>
+                
+                <div class="confirmation-input">
+                    <label for="confirmText">Escribe <strong>"ELIMINAR"</strong> para confirmar:</label>
+                    <input type="text" id="confirmText" placeholder="Escribe ELIMINAR">
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn-secondary cancel-btn">Cancelar</button>
+                    <button class="btn-danger" id="deleteBtn" disabled>Eliminar Definitivamente</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6: Personalizado -->
+    <div class="modal" id="modal6" aria-hidden="true">
+        <div class="modal-overlay" aria-hidden="true"></div>
+        <div class="modal-wrapper">
+            <div class="modal-content modal-custom" role="dialog" aria-labelledby="modal6-title">
+                <button class="modal-close light" aria-label="Cerrar modal">
+                    <span>×</span>
+                </button>
+                
+                <div class="custom-header">
+                    <h2 id="modal6-title">🎨 Modal Personalizado</h2>
+                    <p>Con diseño único y gradientes modernos</p>
+                </div>
+                
+                <div class="custom-content">
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-icon">🚀</div>
+                            <div class="stat-value">95%</div>
+                            <div class="stat-label">Rendimiento</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💯</div>
+                            <div class="stat-value">100%</div>
+                            <div class="stat-label">Satisfacción</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⚡</div>
+                            <div class="stat-value">0.2s</div>
+                            <div class="stat-label">Velocidad</div>
+                        </div>
+                    </div>
+                    
+                    <p class="custom-description">
+                        Este modal demuestra cómo puedes personalizar completamente el diseño 
+                        con gradientes, animaciones y estilos únicos para que coincida 
+                        perfectamente con tu marca.
+                    </p>
+                </div>
+                
+                <div class="custom-footer">
+                    <button class="btn-gradient">
+                        ¡Me encanta! ✨
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Image Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-overlay"></div>
+        <button class="lightbox-close">×</button>
+        <button class="lightbox-prev">‹</button>
+        <button class="lightbox-next">›</button>
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

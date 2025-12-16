@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Carrito de Compras</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Botón de Regreso -->
+    <div class="back-to-home">
+        <a href="../index.html" class="back-btn">
+            <span class="back-icon">🏠</span>
+            <span class="back-text">Volver al Inicio</span>
+        </a>
+    </div>
+    <div class="container">
+        <!-- Encabezado Mejorado -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🛍️</span>
+                <h1>TechStore</h1>
+            </div>
+            
+            <nav class="header-nav">
+                <button class="nav-btn active" data-view="products">
+                    <span>🏠</span>
+                    Productos
+                </button>
+                <button class="nav-btn" data-view="cart">
+                    <span>🛒</span>
+                    Mi Carrito
+                    <span class="badge" id="navCartBadge">0</span>
+                </button>
+            </nav>
+            
+            <div class="cart-icon" id="cartIconBtn">
+                <span class="icon">🛒</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </header>
+
+        <!-- Filtros y Búsqueda -->
+        <div class="filters-bar">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Buscar productos..."
+                    autocomplete="off"
+                >
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">
+                    Todos
+                </button>
+                <button class="filter-btn" data-filter="electronics">
+                    📱 Electrónicos
+                </button>
+                <button class="filter-btn" data-filter="accessories">
+                    🎧 Accesorios
+                </button>
+            </div>
+            
+            <select class="sort-select" id="sortSelect">
+                <option value="default">Ordenar por...</option>
+                <option value="price-asc">Precio: Menor a Mayor</option>
+                <option value="price-desc">Precio: Mayor a Menor</option>
+                <option value="name">Nombre A-Z</option>
+            </select>
+        </div>
+
+        <div class="main-content">
+            <!-- Catálogo de Productos -->
+            <section class="products-section" id="productsView">
+                <div class="section-header">
+                    <h2>Productos Destacados</h2>
+                    <p class="products-count">
+                        <span id="productsCount">0</span> productos disponibles
+                    </p>
+                </div>
+                
+                <div class="products-grid" id="productsGrid">
+                    <!-- Los productos se cargarán dinámicamente -->
+                </div>
+            </section>
+
+            <!-- Vista del Carrito (móvil) -->
+            <section class="cart-mobile-view" id="cartMobileView" style="display: none;">
+                <div class="section-header">
+                    <button class="back-btn" id="backToProducts">
+                        ← Volver a productos
+                    </button>
+                    <h2>Mi Carrito de Compras</h2>
+                </div>
+                
+                <div class="cart-items-mobile" id="cartItemsMobile">
+                    <div class="empty-cart-state">
+                        <span class="empty-icon">🛒</span>
+                        <p>Tu carrito está vacío</p>
+                        <button class="btn-secondary" onclick="showProducts()">
+                            Explorar productos
+                        </button>
+                    </div>
+                </div>
+
+                <div class="cart-summary-mobile" id="cartSummaryMobile" style="display: none;">
+                    <!-- Resumen del carrito móvil -->
+                </div>
+            </section>
+
+            <!-- Carrito Lateral (desktop) -->
+            <aside class="cart-section" id="cartDesktop">
+                <div class="cart-header">
+                    <h2>🛒 Mi Carrito</h2>
+                    <button class="cart-toggle" id="cartToggle">
+                        <span class="toggle-icon">▼</span>
+                    </button>
+                </div>
+                
+                <div class="cart-content" id="cartContent">
+                    <div class="cart-items" id="cartItems">
+                        <div class="empty-cart-state">
+                            <span class="empty-icon">🛒</span>
+                            <p>Tu carrito está vacío</p>
+                            <span class="empty-subtitle">¡Agrega productos para comenzar!</span>
+                        </div>
+                    </div>
+
+                    <div class="cart-summary" id="cartSummary" style="display: none;">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>IVA (16%):</span>
+                            <span id="tax">$0.00</span>
+                        </div>
+                        <div class="summary-row shipping-row">
+                            <span>Envío:</span>
+                            <span id="shipping">$50.00</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="total">$0.00</span>
+                        </div>
+                        
+                        <button class="btn-checkout" id="checkoutBtn">
+                            <span>💳</span>
+                            Proceder al Pago
+                        </button>
+                        
+                        <button class="btn-clear" id="clearCartBtn">
+                            <span>🗑️</span>
+                            Vaciar Carrito
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content success-modal">
+            <div class="success-animation">
+                <div class="success-icon">✓</div>
+            </div>
+            <h2>¡Pedido Realizado con Éxito!</h2>
+            <p class="modal-subtitle">Tu pedido ha sido procesado correctamente</p>
+            
+            <div class="order-details">
+                <div class="detail-row">
+                    <span>Número de orden:</span>
+                    <strong id="orderNumber">#12345</strong>
+                </div>
+                <div class="detail-row">
+                    <span>Total pagado:</span>
+                    <strong class="total-paid" id="orderTotal">$0.00</strong>
+                </div>
+            </div>
+            
+            <button class="btn-primary" onclick="closeModal()">
+                Continuar Comprando
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
